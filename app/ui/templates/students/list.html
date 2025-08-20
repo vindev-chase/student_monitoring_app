@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-4">Students</h1>
+
+<form method="get" class="mb-4 flex gap-2">
+  <input name="q" value="{{ q }}" placeholder="Search..." class="border rounded-lg px-3 py-2 w-64">
+  <input type="hidden" name="page" value="1">
+  <button class="px-3 py-2 bg-gray-900 text-white rounded-lg">Search</button>
+</form>
+
+<div class="bg-white rounded-2xl shadow overflow-hidden">
+  <table class="min-w-full">
+    <thead class="bg-gray-50">
+      <tr><th class='px-3 py-2 text-left text-sm text-gray-600'>ID</th><th class='px-3 py-2 text-left text-sm text-gray-600'>Student ID</th><th class='px-3 py-2 text-left text-sm text-gray-600'>Name</th><th class='px-3 py-2 text-left text-sm text-gray-600'>Email</th><th class='px-3 py-2 text-left text-sm text-gray-600'>Phone</th></tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr class='border-b'><td class='px-3 py-2'>{{ item.id }}</td><td class='px-3 py-2'>{{ item.student_id }}</td><td class='px-3 py-2'>{{ item.name }}</td><td class='px-3 py-2'>{{ item.email }}</td><td class='px-3 py-2'>{{ item.phone }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="flex items-center justify-between mt-4">
+  <div class="text-sm text-gray-600">Total: {{ total }}</div>
+  <div class="flex gap-2">
+    {% if page > 1 %}
+      <a class="px-3 py-1.5 border rounded-lg" href="?q={{ q }}&page={{ page-1 }}&size={{ size }}">Prev</a>
+    {% endif %}
+    <span class="px-3 py-1.5">Page {{ page }}</span>
+    <a class="px-3 py-1.5 border rounded-lg" href="?q={{ q }}&page={{ page+1 }}&size={{ size }}">Next</a>
+  </div>
+</div>
+{% endblock %}
